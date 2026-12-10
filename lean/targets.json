@@ -24,6 +24,30 @@
           "value": "该递推式联系首两项同奇偶性的排列计数的连续三项。下标至少为四时，最新一项的系数非零，故结合初始值可确定整个数列。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the source count is zero and is defined by the subtype. The earliest recurrence n = 4 uses counts at 4, 3 and 2, so the formal extension below two is outside all recurrence terms.",
+        "correspondence": {
+          "conclusion": "The target asserts exactly the signed recurrence in the first formula marked Conjecture, for every admissible index.",
+          "correspondence": "Each count is represented by the cardinality of the same permutation subtype, with the same parity relation and one-based labels. The Lean coefficient casts preserve all signed subtractions.",
+          "definitions": "The source count is a finite set of permutations of labels 1 through n with equal parity in the first two positions. Fin n and the shifted labels give the same set, and Nat.card yields its cardinality.",
+          "hypotheses": "The sequence begins at two. The recurrence is meaningful from n = 4 onward because it involves n−2. The bound in Lean is 4 ≤ n and the coefficients are interpreted in ℤ.",
+          "reviewer": "site-review-LQtjHofbUXx5oxZNEwFN7ynmf_HcFKyunJYkMksntZM",
+          "scope": "This registration covers the first conjecture at FORMULA line 249. The adjacent A077613 identity at line 251 is a distinct independent question. The cited fixed Trureturing proof covers the first recurrence.",
+          "source_statement": "OEIS A152661 archived revision 23, NAME line 131, OFFSET line 184 and the first conjecture of FORMULA line 249, attributed to Mathar on 20 April 2015."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines the count directly. The pinned upstream theorem at revision 5c944556f920f3b2806b458e82866ad0544e7b5b uses the same count definition and equality. Compilation and proof verification belong to the server and repository CI.",
+        "domains": "The source indices are integers at least two and the recurrence indices are integers at least four. Each restricted integer domain has a direct correspondence with the natural indices used in Lean.",
+        "evidence": {
+          "audit_sha256": "a761108bf78681625b1a2942b6fc43aee8c2b019463cb4b7a00e75759c5983e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6831ccd9d713c0481469f8ef4e8b7aa99f0f7e7268e16226801c0bcb0bcc52e4"
+        },
+        "nonvacuity": "The target has an infinite domain of admissible indices and its permutation count is specified by the actual finite sample space, with the source exhibiting eight counted permutations at index four.",
+        "preparer": "site-publication-99eed4106045a4856cd2ab2d68e851945162b5bb",
+        "reviewer": "site-review-LQtjHofbUXx5oxZNEwFN7ynmf_HcFKyunJYkMksntZM",
+        "source_sha256": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2",
+        "target_digest": "f03290dbc5cadcee5b4cafd88f56f9f084616f1c3a155e1cc1c47ce20fd7f988"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "99eed4106045a4856cd2ab2d68e851945162b5bb",
         "sha256": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f03290dbc5cadcee5b4cafd88f56f9f084616f1c3a155e1cc1c47ce20fd7f988"
     }
   }
