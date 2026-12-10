@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $a(n)$ be the number of permutations $(p_1,\\ldots,p_n)$ of $\\{1,\\ldots,n\\}$ for which $p_1\\equiv p_2\\pmod 2$.",
+      "id": "permutation-parity-count",
+      "lean_fragment": "private abbrev MatharA152661GoodPerm (n : ℕ) (h : 2 ≤ n) :=\n  {p : Equiv.Perm (Fin n) //\n    ((p ⟨0, by omega⟩).val + 1) % 2 = ((p ⟨1, by omega⟩).val + 1) % 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each permutation is counted once. In Lean, a bijection of $\\operatorname{Fin}(n)$ represents a permutation of $\\{1,\\ldots,n\\}$ by adding one to each value; the count is extended by zero below index two.",
+      "id": "actual-cardinality-and-totalization",
+      "lean_fragment": "noncomputable def matharA152661Count (n : ℕ) : ℤ :=\n  if h : 2 ≤ n then (Nat.card (MatharA152661GoodPerm n h) : ℤ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=2$ (OFFSET 2,2). The recurrence is interpreted in $\\mathbb{Z}$, and $n\\ge 4$ ensures that all three indices lie in the source domain.",
+      "id": "admissible-indices-and-signed-ring",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n →\n    (3 - (n : ℤ)) * matharA152661Count n +\n      2 * ((n : ℤ) - 2) * matharA152661Count (n - 1) +\n      ((n : ℤ) - 1) * ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA152661Count (n - 2) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Mathar's first recurrence for OEIS A152661 hold for every integer $n\\ge 4$?\n\n$$(3-n)a(n)+2(n-2)a(n-1)+(n-1)(n-2)(n-3)a(n-2)=0.$$",
+      "id": "first-mathar-recurrence",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n →\n    (3 - (n : ℤ)) * matharA152661Count n +\n      2 * ((n : ℤ) - 2) * matharA152661Count (n - 1) +\n      ((n : ℤ) - 1) * ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA152661Count (n - 2) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99eed4106045a4856cd2ab2d68e851945162b5bb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the exact first Mathar conjecture as a universal signed integer equality for the actual finite permutation cardinality. The fixed Trureturing theorem proves this proposition in the positive direction.",
+      "credit": "Emeric Deutsch created OEIS A152661 on 12 December 2008. R. J. Mathar proposed the first recurrence on 20 April 2015. The later formal proof is Trureturing’s MatharSameParityRecurrence.result at the pinned revision.",
+      "motivation": "The recurrence relates three consecutive counts of permutations whose first two entries have the same parity. Its leading coefficient is nonzero throughout the recurrence domain.",
+      "statement": "For each integer $n\\ge 2$, let $a(n)$ be the number of permutations $(p_1,\\ldots,p_n)$ of $\\{1,\\ldots,n\\}$ for which $p_1\\equiv p_2\\pmod 2$.\n\nDoes Mathar's first recurrence for OEIS A152661 hold for every integer $n\\ge 4$?\n\n$$(3-n)a(n)+2(n-2)a(n-1)+(n-1)(n-2)(n-3)a(n-2)=0.$$",
+      "title": "Mathar's first recurrence for same-parity initial entries of permutations (OEIS A152661)"
+    },
+    "zh": {
+      "contribution": "冻结目标将 Mathar 的第一条猜想表述为实际有限排列计数的全称整数等式。固定的 Trureturing 定理证明该命题成立。",
+      "credit": "Emeric Deutsch 于 2008 年 12 月 12 日创建 OEIS A152661。R. J. Mathar 于 2015 年 4 月 20 日提出第一条递推猜想。后续形式化证明归于固定提交中的 Trureturing 定理 MatharSameParityRecurrence.result。",
+      "motivation": "该递推式联系排列首两项同奇偶性的连续三个计数。递推定义域内最新一项的系数非零，故结合初值可确定后续项。",
+      "statement": "对每个整数 $n\\ge 2$，令 $a(n)$ 为集合 $\\{1,\\ldots,n\\}$ 的排列 $(p_1,\\ldots,p_n)$ 中满足 $p_1\\equiv p_2\\pmod 2$ 的排列个数。\n\nMathar 在 OEIS A152661 中提出的第一条递推式是否对每个整数 $n\\ge 4$ 成立？\n\n$$(3-n)a(n)+2(n-2)a(n-1)+(n-1)(n-2)(n-3)a(n-2)=0.$$",
+      "title": "Mathar 关于排列首两项同奇偶性的第一条递推猜想（OEIS A152661）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153642-702D-mathar-a152661-first-parity-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n = 2 the source count is zero and is defined by the subtype. The earliest recurrence n = 4 uses counts at 4, 3 and 2, so the formal extension below two is outside all recurrence terms.",
+    "correspondence": {
+      "conclusion": "The target asserts exactly the signed recurrence in the first formula marked Conjecture, for every admissible index.",
+      "correspondence": "Each count is represented by the cardinality of the same permutation subtype, with the same parity relation and one-based labels. The Lean coefficient casts preserve all signed subtractions.",
+      "definitions": "The source count is a finite set of permutations of labels 1 through n with equal parity in the first two positions. Fin n and the shifted labels give the same set, and Nat.card yields its cardinality.",
+      "hypotheses": "The sequence begins at two. The recurrence is meaningful from n = 4 onward because it involves n−2. The bound in Lean is 4 ≤ n and the coefficients are interpreted in ℤ.",
+      "reviewer": "site-review-LQtjHofbUXx5oxZNEwFN7ynmf_HcFKyunJYkMksntZM",
+      "scope": "This registration covers the first conjecture at FORMULA line 249. The adjacent A077613 identity at line 251 is a distinct independent question. The cited fixed Trureturing proof covers the first recurrence.",
+      "source_statement": "OEIS A152661 archived revision 23, NAME line 131, OFFSET line 184 and the first conjecture of FORMULA line 249, attributed to Mathar on 20 April 2015."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and defines the count directly. The pinned upstream theorem at revision 5c944556f920f3b2806b458e82866ad0544e7b5b uses the same count definition and equality. Compilation and proof verification belong to the server and repository CI.",
+    "domains": "The source indices are integers at least two and the recurrence indices are integers at least four. Each restricted integer domain has a direct correspondence with the natural indices used in Lean.",
+    "nonvacuity": "The target has an infinite domain of admissible indices and its permutation count is specified by the actual finite sample space, with the source exhibiting eight counted permutations at index four.",
+    "preparer": "site-publication-99eed4106045a4856cd2ab2d68e851945162b5bb",
+    "reviewer": "site-review-LQtjHofbUXx5oxZNEwFN7ynmf_HcFKyunJYkMksntZM",
+    "source_sha256": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2",
+    "target_digest": "f03290dbc5cadcee5b4cafd88f56f9f084616f1c3a155e1cc1c47ce20fd7f988"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A152661, revision 23, FORMULA, first of the two lines beginning “Conjecture”, attributed to R. J. Mathar, 20 April 2015. NAME and OFFSET define the count for indices starting at two.",
+    "path": "README.md",
+    "prior_credit": "Emeric Deutsch supplied the OEIS entry defining the count. The cited FORMULA lists the even- and odd-index factorial-binomial formulas and labels the first Mathar recurrence as a conjecture. The fixed Trureturing theorem result proves this recurrence for the actual permutation count at all admissible indices. Its counting argument recovers the existing parity formulas.",
+    "revision": "99eed4106045a4856cd2ab2d68e851945162b5bb",
+    "sha256": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2"
+  },
+  "source_digest": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2",
+  "sources": {
+    "README.md": {
+      "sha256": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Permutations whose first two natural labels have equal parity. -/\nprivate abbrev MatharA152661GoodPerm (n : ℕ) (h : 2 ≤ n) :=\n  {p : Equiv.Perm (Fin n) //\n    ((p ⟨0, by omega⟩).val + 1) % 2 = ((p ⟨1, by omega⟩).val + 1) % 2}\n\n/-- The actual permutation count, with zero used for indices below two. -/\nnoncomputable def matharA152661Count (n : ℕ) : ℤ :=\n  if h : 2 ≤ n then (Nat.card (MatharA152661GoodPerm n h) : ℤ) else 0\n\n/-- Mathar's first recurrence, with signed coefficients and admissible indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (3 - (n : ℤ)) * matharA152661Count n +\n      2 * ((n : ℤ) - 2) * matharA152661Count (n - 1) +\n      ((n : ℤ) - 1) * ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA152661Count (n - 2) = 0\n",
+    "state": "preparing",
+    "target_digest": "f03290dbc5cadcee5b4cafd88f56f9f084616f1c3a155e1cc1c47ce20fd7f988"
+  },
+  "target_id": "proposition"
+}

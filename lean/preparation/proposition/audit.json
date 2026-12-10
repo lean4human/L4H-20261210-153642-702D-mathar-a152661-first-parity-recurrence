@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 both positions exist, and the two distinct labels are 1 and 2, whose parities differ. An empty counted subtype at that index is permitted.",
+      "clause": "permutation-parity-count",
+      "conclusion": "The subtype compares the two shifted labels modulo two, which is exactly the congruence condition p₁ ≡ p₂ (mod 2) in the frozen statement.",
+      "definitions": "Equiv.Perm (Fin n) enumerates bijections on the n positions. Adding one to each zero-based output gives precisely the distinct natural labels 1 through n.",
+      "dependencies": "The encoding uses the finite type Fin n, its permutation equivalences and natural-number residues modulo two from Mathlib.",
+      "hypotheses": "The bound 2 ≤ n guarantees positions zero and one exist. Their Fin values are the first two positions of the one-based tuple.",
+      "nonvacuity": "Permutations exist for each n in the domain, and the source example a(4) = 8 shows that the restricted sample space can be nonempty.",
+      "quantifiers": "The source defines a(n) at each integer n at least two. The parameter n : ℕ and proof h : 2 ≤ n give exactly those indices.",
+      "scope_and_credit": "The NAME field of OEIS A152661 at archived HTML line 131 and AUTHOR at line 368 credit this counting setup to Emeric Deutsch, with OFFSET at line 184.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero branch is used only at indices zero and one. At index two the correct value is also zero, for the independent reason that no permutation satisfies the parity condition.",
+      "clause": "actual-cardinality-and-totalization",
+      "conclusion": "Each admissible permutation is one element of the subtype and contributes one to its cardinality. The value is an integer for the signed recurrence.",
+      "definitions": "Nat.card takes the cardinality of the actual finite subtype of permutations satisfying the parity condition and the cast embeds that natural number into ℤ.",
+      "dependencies": "Finiteness follows from Fin n and its finite permutation type. Proof irrelevance identifies the witnesses of the positional bounds used in the subtype.",
+      "hypotheses": "The dependent if supplies the proof 2 ≤ n to the subtype for valid indices. Indices less than two take the explicit zero branch.",
+      "nonvacuity": "The function is fixed by the finite counting definition. It cannot be chosen freely to satisfy the later recurrence.",
+      "quantifiers": "The count is a function defined for every natural index n, with its source-defined values at all n at least two.",
+      "scope_and_credit": "The count matches the source NAME and OFFSET, with a formal zero extension outside the source index range as explicitly documented in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earliest admissible recurrence is n = 4, with indices 4, 3 and 2. The source lists the values 8, 2 and 0 there. The initial indices require no separate recurrence.",
+      "clause": "admissible-indices-and-signed-ring",
+      "conclusion": "All coefficient subtractions, products and additions are integer operations, and the equality has integer zero on the right.",
+      "definitions": "The count takes integer values and each coefficient is formed with n explicitly coerced to ℤ. The count arguments use natural-number subtraction.",
+      "dependencies": "The arithmetic uses the ordinary integer ring and natural-index count. The lower bound makes truncated natural subtraction coincide with the intended index subtraction.",
+      "hypotheses": "OFFSET puts the first source count at two. The condition n ≥ 4 guarantees n, n−1 and n−2 each lie in that range.",
+      "nonvacuity": "Every natural index at least four is admitted without any extra algebraic or existence assumption. The counting function is determined independently of the conjecture.",
+      "quantifiers": "The universal recurrence ranges over natural n satisfying 4 ≤ n, which is equivalent to the stated integer quantifier with that same lower bound.",
+      "scope_and_credit": "The domain is inferred from the source OFFSET and the n−2 term in the first Mathar recurrence. The integer interpretation preserves the negative coefficient −n+3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n = 4 and every larger natural index. At n = 4 the published data give −8 + 4·2 + 6·0 = 0, consistently with the first recurrence.",
+      "clause": "first-mathar-recurrence",
+      "conclusion": "The coefficients 3−n, 2(n−2), and (n−1)(n−2)(n−3) multiply the counts at n, n−1 and n−2 respectively. Their sum is asserted equal to zero, as in HTML line 249.",
+      "definitions": "All occurrences of a refer to the same actual permutation count matharA152661Count at three consecutive natural indices.",
+      "dependencies": "The statement depends on matharA152661Count and signed integer arithmetic. The fixed Trureturing theorem result establishes the whole equality for that same count and domain.",
+      "hypotheses": "The sole recurrence restriction is 4 ≤ n, with the count independently specified by its finite permutation subtype and the integer codomain.",
+      "nonvacuity": "The proposition covers infinitely many concrete indices and uses the predetermined permutation cardinality. It is a substantive universal equality for that sequence.",
+      "quantifiers": "The frozen question asks whether the displayed equality holds for every integer n at least four. The target universally asserts the positive equality over exactly those indices.",
+      "scope_and_credit": "Mathar proposed this first conjecture on 20 April 2015 in FORMULA. The independently stated A077613 identity at line 251 is a separate question. The fixed Trureturing result supplies the later positive proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6831ccd9d713c0481469f8ef4e8b7aa99f0f7e7268e16226801c0bcb0bcc52e4",
+  "repository": "lean4human/L4H-20261210-153642-702D-mathar-a152661-first-parity-recurrence",
+  "reviewer_operation": "site-review-LQtjHofbUXx5oxZNEwFN7ynmf_HcFKyunJYkMksntZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete archived OEIS A152661 entry contains two separately labeled Mathar conjectures. The assigned first FORMULA at line 249 uses the permutation cardinality defined by NAME at line 131 and OFFSET at line 184. The four clauses account for the ordered permutation sample space, its parity predicate, actual cardinality and totalization, the recurrence domain and signed arithmetic, and the full universal equality. The second conjecture at line 251 concerns A077613 and has its own independent scope. The frozen README and Target.lean contain the entire first conjecture. The stored bilingual statements and assumptions express the same definition, bound and equality, and the fixed Trureturing result proves the full target in the positive direction.",
+  "source_digest": "a05b527f656238e72609d995d9f916533891f3a722b226adb438218cc9dbaca2",
+  "target_id": "proposition"
+}
